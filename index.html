@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>근로계약 서명</title>
+<style>
+html,body{margin:0;height:100%;background:#F6F4EF;font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1E1E1C}
+iframe{display:block;border:0;width:100%;height:100%}
+.안내{max-width:420px;margin:0 auto;padding:48px 24px;font-size:16px;line-height:1.7;word-break:keep-all}
+.안내 h1{font-size:22px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<!--
+  다같이미술학원 근로계약서 관리프로그램 - 직원 서명 중계 페이지
+  폰에서 script.google.com 링크를 누르면 구글 드라이브 앱이 가로채서 열리지 않기 때문에,
+  이 페이지가 주소(?s=배포ID&k=열쇠)를 받아 구글 앱스 스크립트 서명 화면을 아래 틀 안에 띄운다.
+  이 파일에는 개인정보가 없고, 고칠 곳도 없다.
+-->
+<div id="자리"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var s = q.get('s') || '', k = q.get('k') || '';
+  var 자리 = document.getElementById('자리');
+  if (!/^[A-Za-z0-9_-]{20,120}$/.test(s) || !/^[A-Za-z0-9]{32,80}$/.test(k)) {
+    자리.innerHTML = '<div class="안내"><h1>링크 주소가 올바르지 않아요</h1><p>원장님이 카톡으로 보낸 링크를 다시 눌러 주세요.</p></div>';
+    return;
+  }
+  var 틀 = document.createElement('iframe');
+  틀.title = '근로계약 서명 화면';
+  틀.setAttribute('allow', 'clipboard-write');
+  틀.src = 'https://script.google.com/macros/s/' + s + '/exec?k=' + k;
+  document.body.style.height = '100%';
+  자리.style.height = '100%';
+  자리.appendChild(틀);
+})();
+</script>
+</body>
+</html>
